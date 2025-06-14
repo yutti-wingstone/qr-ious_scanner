@@ -1,0 +1,23 @@
+{
+  "name": "qr-ious_scanner",
+  "version": "1.1.11",
+  "description": "QR-ious Scanner - Browser-based QR code scanner with Firebase",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vite-plugin-pwa": "^1.0.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.5.1",
+    "firebase": "^10.7.0",
+    "html5-qrcode": "^2.3.8",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2"
+  }
+}

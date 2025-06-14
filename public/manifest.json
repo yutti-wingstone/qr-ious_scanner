@@ -1,0 +1,94 @@
+{
+  "name": "QR-ious Scanner - スキャンでつながる新しいコミュニケーション",
+  "short_name": "QR-ious",
+  "description": "QRコードをスキャンして共有できる革新的なWebアプリ。危険なサイトの自動検出、リアルタイム共有、位置情報での発見など、安全で楽しいQRコード体験を提供します。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff8c00",
+  "orientation": "portrait",
+  "lang": "ja",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity", "social"],
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+  "icons": [
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "144x144",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "96x96",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "72x72",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/src/assets/app_icon.svg",
+      "sizes": "48x48",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/mobile-scanner.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "platform": "narrow",
+      "label": "QRコードスキャン画面"
+    },
+    {
+      "src": "/screenshots/mobile-shared.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "platform": "narrow",
+      "label": "共有スキャン画面"
+    },
+    {
+      "src": "/screenshots/desktop-landing.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "デスクトップランディングページ"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "QRスキャナーを開く",
+      "short_name": "スキャン",
+      "description": "QRコードスキャナーを直接開く",
+      "url": "/scanner",
+      "icons": [{ "src": "/src/assets/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "共有スキャンを見る",
+      "short_name": "共有",
+      "description": "みんなの共有スキャンを見る",
+      "url": "/shared-scans",
+      "icons": [{ "src": "/src/assets/favicon.svg", "sizes": "96x96" }]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+}

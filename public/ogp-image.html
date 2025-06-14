@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>OGP Image Generator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .ogp-container {
+      width: 1200px;
+      height: 630px;
+      background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .content {
+      text-align: center;
+      color: white;
+      z-index: 2;
+      padding: 0 80px;
+    }
+    .logo {
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo img {
+      height: 100px;
+      width: auto;
+    }
+    .tagline {
+      font-size: 36px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    .features {
+      font-size: 24px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+    .qr-pattern {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .qr-pattern img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+    }
+    .qr1 { top: 50px; left: 50px; transform: rotate(-15deg); }
+    .qr2 { bottom: 50px; right: 50px; transform: rotate(15deg); }
+    .qr3 { top: 100px; right: 150px; transform: rotate(-10deg) scale(0.8); }
+    .qr4 { bottom: 100px; left: 110px; transform: rotate(10deg) scale(0.8); }
+  </style>
+</head>
+<body>
+  <div class="ogp-container">
+    <div class="qr-pattern qr1">
+      <img src="../src/assets/qrcode_lp.svg" alt="QR Code">
+    </div>
+    <div class="qr-pattern qr2">
+      <img src="../src/assets/qrcode_lp.svg" alt="QR Code">
+    </div>
+    <div class="qr-pattern qr3">
+      <img src="../src/assets/qrcode_lp.svg" alt="QR Code">
+    </div>
+    <div class="qr-pattern qr4">
+      <img src="../src/assets/qrcode_lp.svg" alt="QR Code">
+    </div>
+    
+    <div class="content">
+      <div class="logo">
+        <img src="../src/assets/logo_lp.svg" alt="QR-ious Scanner">
+      </div>
+      <div class="tagline">
+        スキャンでつながる<br>
+        新しいコミュニケーション
+      </div>
+      <div class="features">
+        インストール不要・危険サイト自動検出・スキャン履歴
+      </div>
+    </div>
+  </div>
+</body>
+</html>

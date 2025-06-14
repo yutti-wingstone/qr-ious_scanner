@@ -1,0 +1,1100 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  /* height と min-height は JavaScript で動的に設定されます */
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.8) 0%, rgba(255, 99, 71, 0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px 40px;
+  overflow-y: auto;
+}
+
+@supports (backdrop-filter: blur(5px)) or (-webkit-backdrop-filter: blur(5px)) {
+  .modal-overlay {
+    background: rgba(255, 140, 0, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+.modal-container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+/* 属性設定モーダル専用スタイル */
+.attribute-modal {
+  max-height: auto;
+  overflow: visible;
+}
+
+.disclaimer-modal {
+  max-width: 700px;
+  width: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* 固定の高さ制限を削除し、動的な高さに対応 */
+  max-height: calc(100% - 80px);
+  min-height: 60vh;
+  background: white;
+  border-radius: 20px;
+  box-shadow: none;
+  margin: auto;
+}
+
+.disclaimer-modal .modal-header {
+  background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+  padding: 12px 0;
+  margin: 0;
+  flex-shrink: 0;
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+}
+
+.modal-header h2 {
+  color: white;
+  margin: 0;
+  padding: 0;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.modal-body {
+  background: white;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-height: none;
+  padding: 0;
+}
+
+/* 重要ポイントセクション */
+.important-points {
+  padding: 25px 30px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.important-points h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.point-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: white;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+}
+
+.point-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.point-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4a5568;
+  flex: 1;
+}
+
+.point-item strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* 詳細規約セクション */
+.detailed-terms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 30px;
+}
+
+.detailed-terms h4 {
+  font-size: 14px;
+  color: #666;
+  margin: 15px 0 10px;
+  text-align: center;
+}
+
+.terms-content {
+  overflow-y: auto;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #e9ecef;
+}
+
+.terms-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terms-content::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.terms-content::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+  border: 2px solid #f8f9fa;
+}
+
+.terms-content::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-container h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.modal-content {
+  margin-bottom: 25px;
+}
+
+.modal-content h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.modal-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-content li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modal-content li:before {
+  content: "•";
+  position: absolute;
+  left: 8px;
+  color: #ff6b00;
+  font-weight: bold;
+}
+
+.terms-section {
+  margin-bottom: 25px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.terms-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.terms-section h3 {
+  font-size: 16px;
+  color: #2d3748;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.terms-section p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.terms-section ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.terms-section ul li {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4a5568;
+  margin-bottom: 5px;
+}
+
+.terms-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+}
+
+.terms-footer p {
+  font-size: 13px;
+  color: #718096;
+  margin: 4px 0;
+}
+
+.modal-note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+.modal-description {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.disclaimer-modal .modal-actions {
+  background: #f8f9fa;
+  padding: 25px 0;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  flex-shrink: 0;
+  width: 100%;
+  border-radius: 0 0 20px 20px;
+}
+
+.modal-accept-btn {
+  background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+  color: white;
+  border: none;
+  padding: 16px 50px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.modal-accept-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+}
+
+.modal-accept-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(255, 140, 0, 0.3);
+}
+
+.attribute-group {
+  margin-bottom: 25px;
+}
+
+.attribute-group > label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #2d3748;
+}
+
+.radio-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 20px;
+  background: #f8f9fa;
+  border-radius: 25px;
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.radio-label:hover {
+  border-color: #ff8c00;
+  background: #fff5e6;
+}
+
+.radio-label input[type="radio"] {
+  margin: 0;
+}
+
+.radio-label input[type="radio"]:checked + span {
+  font-weight: bold;
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+  background: #ff8c00;
+  color: white;
+  border-color: #ff8c00;
+}
+
+.age-select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  font-size: 15px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.age-select:focus {
+  outline: none;
+  border-color: #ff8c00;
+  background: #fff5e6;
+}
+
+/* 生年選択スタイル */
+.year-range-selector {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+.decade-group {
+  margin-bottom: 20px;
+}
+
+.decade-group:last-child {
+  margin-bottom: 0;
+}
+
+.decade-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.year-button {
+  padding: 8px 4px;
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #2d3748;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.year-button:hover {
+  background: #fff5e6;
+  border-color: #ff8c00;
+  color: #ff8c00;
+}
+
+.year-button.selected {
+  background: #ff8c00;
+  color: white;
+  border-color: #ff8c00;
+}
+
+.year-button:active {
+  transform: scale(0.95);
+}
+
+.other-years {
+  margin-top: 12px;
+}
+
+.other-years summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  background: #e9ecef;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #4a5568;
+  list-style: none;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.other-years summary:hover {
+  background: #cbd5e0;
+}
+
+.other-years summary::-webkit-details-marker {
+  display: none;
+}
+
+.other-years[open] summary {
+  margin-bottom: 12px;
+  background: #cbd5e0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.modal-skip-btn {
+  flex: 1;
+  background: #f8f9fa;
+  color: #4a5568;
+  border: 2px solid #e9ecef;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-skip-btn:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #cbd5e0;
+}
+
+.modal-save-btn {
+  flex: 2;
+  background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+.modal-save-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(96, 165, 250, 0.4);
+}
+
+.modal-skip-btn:disabled,
+.modal-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 20px;
+  }
+  
+  .modal-container {
+    padding: 20px;
+    max-height: 90vh;
+  }
+  
+  .attribute-modal {
+    max-width: 400px;
+  }
+  
+  .disclaimer-modal {
+    width: calc(100% - 40px);
+    max-width: 500px;
+    max-height: calc(100vh - 40px);
+    margin: 0 auto;
+  }
+  
+  .modal-header {
+    padding: 10px 0;
+  }
+  
+  .modal-header h2 {
+    font-size: 20px;
+  }
+  
+  .modal-body {
+    flex: 1;
+    min-height: 0;
+    max-height: calc(100vh - 200px);
+  }
+  
+  .service-intro {
+    padding: 25px 30px;
+  }
+  
+  .service-intro h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .service-intro p {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .important-points {
+    padding: 20px;
+  }
+  
+  .important-points h3 {
+    font-size: 16px;
+  }
+  
+  .point-item {
+    padding: 10px 12px;
+  }
+  
+  .point-item p {
+    font-size: 13px;
+  }
+  
+  .detailed-terms {
+    padding: 0 20px;
+  }
+  
+  .detailed-terms h4 {
+    font-size: 13px;
+    margin: 10px 0 8px;
+  }
+  
+  .terms-content {
+    padding: 20px;
+  }
+  
+  .terms-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+  }
+  
+  .terms-section h3 {
+    font-size: 15px;
+  }
+  
+  .terms-section p,
+  .terms-section ul li {
+    font-size: 13px;
+  }
+  
+  .disclaimer-modal .modal-actions {
+    padding: 20px 0;
+  }
+  
+  .modal-accept-btn {
+    width: 100%;
+    padding: 14px 30px;
+  }
+  
+  .radio-group {
+    gap: 8px;
+  }
+  
+  .radio-label {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 20px 10px;
+    align-items: center;
+  }
+  
+  .modal-container {
+    padding: 0;
+    border-radius: 20px;
+  }
+  
+  .attribute-modal {
+    padding: 20px;
+    max-width: calc(100% - 20px);
+  }
+  
+  .attribute-modal h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .attribute-modal .modal-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .attribute-modal .attribute-group > label {
+    font-size: 15px;
+  }
+  
+  .attribute-modal .radio-label {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  
+  .attribute-modal .age-select {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+  
+  .year-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  
+  .year-button {
+    padding: 6px 2px;
+    font-size: 13px;
+  }
+  
+  .disclaimer-modal {
+    max-width: none;
+    max-height: calc(100% - 40px);
+    margin: auto;
+    width: calc(100% - 20px);
+  }
+  
+  .modal-header {
+    padding: 8px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+  
+  .modal-header h2 {
+    font-size: 18px;
+  }
+  
+  .modal-body {
+    max-height: calc(100vh - 160px);
+    padding: 0;
+  }
+  
+  .service-intro {
+    padding: 20px 25px;
+  }
+  
+  .service-intro h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+  
+  .service-intro p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+  
+  .important-points {
+    padding: 15px 20px;
+  }
+  
+  .important-points h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  
+  .point-list {
+    gap: 8px;
+  }
+  
+  .point-item {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  
+  .point-icon {
+    font-size: 16px;
+  }
+  
+  .point-item p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  .detailed-terms {
+    padding: 0 20px 15px;
+  }
+  
+  .detailed-terms h4 {
+    font-size: 12px;
+    margin: 10px 0 8px;
+  }
+  
+  .terms-content {
+    padding: 15px;
+  }
+  
+  .terms-section {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+  }
+  
+  .terms-section h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .terms-section p,
+  .terms-section ul li {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .terms-footer p {
+    font-size: 11px;
+  }
+  
+  .disclaimer-modal .modal-actions {
+    padding: 15px 20px;
+    border-radius: 0 0 20px 20px;
+  }
+  
+  .modal-accept-btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 25px;
+  }
+}
+
+/* 高さの小さいデバイス用の追加スタイル */
+@media (max-height: 600px) {
+  .disclaimer-modal {
+    max-height: calc(100vh - 20px);
+    min-height: calc(100vh - 20px);
+  }
+  
+  .modal-body {
+    max-height: calc(100vh - 140px);
+  }
+  
+  .important-points {
+    padding: 15px 20px;
+  }
+  
+  .terms-content {
+    max-height: 200px;
+  }
+}
+
+/* 横向きデバイス用 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .disclaimer-modal {
+    max-height: calc(100vh - 10px);
+    min-height: calc(100vh - 10px);
+  }
+  
+  .modal-body {
+    max-height: calc(100vh - 120px);
+  }
+  
+  .important-points {
+    padding: 10px 20px;
+  }
+  
+  .point-item {
+    padding: 6px 10px;
+  }
+  
+  .terms-content {
+    /* max-height削除 - 残りのスペースを使用 */
+    padding: 10px;
+  }
+}
+
+/* 位置情報許可のスタイル */
+.location-permission-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.location-icon {
+  margin-bottom: 24px;
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.location-icon.success svg {
+  animation: checkmark 0.5s ease-out;
+}
+
+.location-icon.denied svg {
+  animation: shake 0.5s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes checkmark {
+  0% { transform: scale(0) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.location-privacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f7ff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.location-privacy svg {
+  flex-shrink: 0;
+  color: #60a5fa;
+}
+
+.location-hint {
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 8px;
+}
+
+/* URL統計モーダル */
+.url-statistics-modal {
+  max-width: 600px;
+  width: 90%;
+}
+
+.url-statistics-modal .modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  animation: fadeIn 0.3s ease;
+}
+
+.url-statistics-modal .modal-body {
+  padding: 24px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: #111827;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #6b7280;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #374151;
+}
+
+.stats-url-info {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.stats-url-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.stats-url {
+  font-size: 14px;
+  color: #6b7280;
+  word-break: break-all;
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stats-summary-item {
+  text-align: center;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.stats-summary-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.stats-summary-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.stats-section {
+  margin-bottom: 28px;
+}
+
+.stats-section h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #374151;
+}
+
+.stats-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stats-breakdown-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.stats-breakdown-label {
+  flex: 1;
+  font-weight: 500;
+  color: #374151;
+}
+
+.stats-breakdown-value {
+  font-weight: 600;
+  color: #1f2937;
+  margin-right: 8px;
+}
+
+.stats-breakdown-percent {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.stats-no-data {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.stats-more {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.stats-footer {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f3f4f6;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modal-error {
+  text-align: center;
+  padding: 40px;
+  color: #dc2626;
+}

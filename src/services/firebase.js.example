@@ -1,0 +1,51 @@
+import { initializeApp } from 'firebase/app'
+import { getAuth, signInAnonymously, connectAuthEmulator } from 'firebase/auth'
+import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore'
+import { getFunctions, connectFunctionsEmulator } from 'firebase/functions'
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
+
+// Firebase設定例
+// 実際の値は環境に応じて設定してください
+const firebaseConfig = {
+  apiKey: "your-api-key",
+  authDomain: "your-auth-domain",
+  projectId: "your-project-id",
+  storageBucket: "your-storage-bucket",
+  messagingSenderId: "your-messaging-sender-id",
+  appId: "your-app-id",
+  measurementId: "your-measurement-id"
+}
+
+// Firebaseアプリを初期化
+const app = initializeApp(firebaseConfig)
+
+// サービスのエクスポート
+export const auth = getAuth(app)
+export const db = getFirestore(app)
+export const functions = getFunctions(app, 'asia-northeast1')
+
+// App Checkの初期化（本番環境用）
+if (import.meta.env.PROD) {
+  initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider('your-recaptcha-site-key'),
+    isTokenAutoRefreshEnabled: true
+  })
+}
+
+// 開発環境でエミュレータを使用する場合の設定例
+if (import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true') {
+  connectAuthEmulator(auth, 'http://localhost:9099')
+  connectFirestoreEmulator(db, 'localhost', 8080)
+  connectFunctionsEmulator(functions, 'localhost', 5001)
+}
+
+// 匿名認証を行う関数
+export const signInAnonymouslyUser = async () => {
+  try {
+    const userCredential = await signInAnonymously(auth)
+    return userCredential.user
+  } catch (error) {
+    console.error('匿名認証エラー:', error)
+    throw error
+  }
+}

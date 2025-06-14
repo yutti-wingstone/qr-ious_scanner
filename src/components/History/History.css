@@ -1,0 +1,494 @@
+.history-container {
+  max-width: 600px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* ヘッダー - Mobile First */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  padding-bottom: 10px;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.clear-history-btn {
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  min-height: 36px; /* Touch target size */
+}
+
+.clear-history-btn:hover {
+  background: #cc0000;
+}
+
+.no-history {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.no-history p {
+  margin: 10px 0;
+}
+
+.no-history-hint {
+  font-size: 14px;
+  color: #999;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-bottom: 100px; /* スキャナーボタンとの重複を避ける */
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 15px;
+}
+
+/* 履歴アイテム - Mobile First */
+.history-item {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 0 12px 10px 12px;
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.history-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.history-date {
+  font-size: 11px;
+  color: #999;
+  white-space: nowrap;
+}
+
+.history-delete-btn {
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.history-delete-btn:hover {
+  background: #fee;
+  color: #ff4444;
+}
+
+.history-delete-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.history-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* OGP画像プレビュー - Mobile First */
+.history-preview {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.history-image-container {
+  flex-shrink: 0;
+  width: 100px;
+  height: 52px; /* 1200:630のOGP比率 */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+  position: relative;
+  display: block;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.history-image-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.history-image-container.no-image {
+  border: 1px solid #e0e0e0;
+}
+
+.history-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.history-image-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ccc;
+  display: none;
+}
+
+.history-image-container.no-image .history-image-placeholder {
+  display: block;
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-title-link,
+.history-url-link {
+  text-decoration: none;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.history-title-link:hover,
+.history-url-link:hover {
+  opacity: 0.7;
+}
+
+.history-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-title-link:hover .history-title {
+  text-decoration: underline;
+}
+
+.history-url {
+  font-size: 12px;
+  word-break: break-all;
+  color: #999;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.history-url-link:hover .history-url {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.history-location {
+  font-size: 11px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.history-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.history-scan-count,
+.history-share-rank {
+  font-size: 11px;
+  color: #60a5fa;
+  font-weight: 500;
+}
+
+/* ローディング表示 */
+.history-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.history-loading .loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #ff8c00;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.history-loading p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* 履歴の最後 */
+.history-end {
+  text-align: center;
+  padding: 30px 20px;
+  color: #999;
+  font-size: 14px;
+}
+
+.history-end p {
+  margin: 0;
+}
+
+/* 危険なサイトのスタイル */
+.history-title.unsafe,
+.history-url.unsafe {
+  color: #666;
+  cursor: default;
+}
+
+.history-title.unsafe {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.danger-icon {
+  font-size: 16px;
+}
+
+.history-url-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 危険なサイトバッジ */
+.unsafe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ff4444;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  align-self: flex-start;
+  box-shadow: 0 2px 6px rgba(255, 68, 68, 0.3);
+}
+
+.unsafe-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.history-image-container.unsafe {
+  opacity: 0.6;
+  cursor: default;
+  position: relative;
+}
+
+.history-image-container.unsafe::after {
+  content: '⚠️';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* OG画像のラッパー */
+.history-image-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+/* リダイレクト情報のスタイル - Mobile First */
+.redirect-info-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: #2563eb;
+  font-size: 11px;
+}
+
+.redirect-info-container svg {
+  flex-shrink: 0;
+}
+
+.final-url {
+  color: #2d3748;
+  text-decoration: none;
+  word-break: break-all;
+  flex: 1;
+  line-height: 1.4;
+  font-weight: 500;
+  background-color: #f7fafc;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  display: inline-block;
+  font-size: 12px;
+}
+
+/* OG画像下のリダイレクトバッジ - Mobile First */
+.redirect-badge-under-image {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #2563eb;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+}
+
+.redirect-badge-under-image svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* 
+
+====================================
+TABLET AND DESKTOP MEDIA QUERIES
+====================================
+
+*/
+
+/* タブレット対応（768px以上） */
+@media (min-width: 768px) {
+  .history-header {
+    padding: 12px 20px;
+  }
+  
+  .history-list {
+    margin-top: 20px;
+  }
+  
+  .history-date {
+    font-size: 12px;
+  }
+  
+  .history-delete-btn {
+    padding: 4px;
+  }
+  
+  .history-delete-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .history-preview {
+    gap: 16px;
+  }
+  
+  .history-image-container {
+    width: 120px;
+    height: 63px; /* タブレット/デスクトップで大きく */
+  }
+  
+  .history-title {
+    font-size: 18px;
+  }
+  
+  .history-url {
+    font-size: 13px;
+  }
+  
+  .history-location {
+    font-size: 12px;
+  }
+  
+  .redirect-info-container {
+    font-size: 14px;
+  }
+  
+  .final-url {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .redirect-badge-under-image {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+}

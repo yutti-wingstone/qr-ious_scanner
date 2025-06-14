@@ -1,0 +1,251 @@
+/* QR-ious Scanner 強化版共有ボタン */
+
+/* 既存の.share-buttonを置き換える強化版 */
+.share-button.enhanced {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #feca57 100%);
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 電光エフェクト */
+.share-button.enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: lightning 2.5s infinite;
+}
+
+@keyframes lightning {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ホバー効果 */
+.share-button.enhanced:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.share-button.enhanced:active {
+  transform: translateY(0);
+}
+
+/* 電光アイコンスタイル */
+.share-button.enhanced svg {
+  width: 16px;
+  height: 16px;
+  z-index: 2;
+  position: relative;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+  transition: all 0.3s ease;
+}
+
+.share-button.enhanced:hover svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+
+/* ボタンテキスト */
+.share-text {
+  z-index: 2;
+  position: relative;
+  color: white;
+}
+
+/* 共有中状態 */
+.share-button.enhanced.sharing {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+  cursor: not-allowed;
+}
+
+.share-button.enhanced.sharing svg {
+  animation: spin 1s linear infinite;
+}
+
+/* 共有完了状態 */
+.share-button.enhanced.shared {
+  background: linear-gradient(135deg, #4caf50, #8bc34a);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* モバイル対応 */
+@media (max-width: 767px) {
+  .scan-result-container {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .share-button.enhanced {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .share-button.enhanced {
+    font-size: 12px;
+    padding: 10px 16px;
+  }
+  
+  .share-button.enhanced svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* 公開中・公開済みの状態 */
+.share-button.enhanced.publishing {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+  cursor: not-allowed;
+}
+
+.share-button.enhanced.publishing svg {
+  animation: spin 1s linear infinite;
+}
+
+.share-button.enhanced.published {
+  background: linear-gradient(135deg, #4caf50, #8bc34a);
+  cursor: not-allowed;
+}
+
+/* 既に他の人が共有済みの状態 */
+.share-button.enhanced.already-shared {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+  box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+  animation: none;
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+/* 危険なサイトのボタンスタイル */
+.share-button.enhanced.unsafe {
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.share-button.enhanced.unsafe::before {
+  animation: none;
+}
+
+.share-button.enhanced.unsafe:hover {
+  transform: none;
+  box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+}
+
+.share-button.enhanced.unsafe .share-text {
+  font-weight: 700;
+}
+
+.share-button.enhanced.unsafe svg {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+/* 公開モーダル */
+.publish-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  animation: fadeIn 0.3s ease;
+}
+
+.publish-modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+.publish-modal-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.rank-display {
+  margin: 24px 0;
+}
+
+.rank-number {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #ff8c00;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.rank-label {
+  font-size: 1.2rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.publish-modal-content p {
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.modal-close-btn {
+  background: #ff8c00;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: #ff6347;
+  transform: translateY(-1px);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

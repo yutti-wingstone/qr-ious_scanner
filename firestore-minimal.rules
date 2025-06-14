@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // App Checkと併用する最小限のセキュリティルール
+    
+    // スキャナー履歴
+    match /scanner_history/{document=**} {
+      // 読み取りは誰でも可能（共有機能のため）
+      allow read: if true;
+      
+      // 書き込みは基本的なデータ検証のみ
+      allow create: if request.resource.data.keys().hasAll(['url', 'timestamp', 'anonymousUserId'])
+        && request.resource.data.url is string
+        && request.resource.data.timestamp is timestamp
+        && request.resource.data.anonymousUserId is string;
+      
+      // 更新・削除は禁止（履歴の保護）
+      allow update, delete: if false;
+    }
+    
+    // ユーザー属性
+    match /users/{userId} {
+      // 読み取りは誰でも可能
+      allow read: if true;
+      
+      // 書き込みはドキュメントIDと一致する場合のみ
+      allow write: if userId == request.resource.data.anonymousUserId
+        && request.resource.data.anonymousUserId is string;
+    }
+    
+    // URLマスター
+    match /url_masters/{document=**} {
+      // 読み取りは誰でも可能
+      allow read: if true;
+      
+      // 書き込みも許可（App Checkで保護）
+      allow write: if request.resource.data.url is string;
+    }
+    
+    // デバッグログ
+    match /debug_logs/{document=**} {
+      // 書き込みのみ許可
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+  }
+}

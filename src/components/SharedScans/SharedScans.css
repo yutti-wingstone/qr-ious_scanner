@@ -1,0 +1,720 @@
+.shared-scans-container {
+  max-width: 600px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0;
+}
+
+.shared-scans-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex-shrink: 0;
+  padding: 0 15px;
+}
+
+.shared-scans-tab {
+  flex: 1;
+  min-width: 80px;
+  padding: 8px 6px;
+  border: none;
+  background: #f0f0f0;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shared-scans-tab.active {
+  background: #ff8c00;
+  color: white;
+}
+
+.shared-scans-list {
+  flex: 1;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-bottom: 100px; /* スキャナーボタンとの重複を避ける */
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shared-scan-item {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 0 15px 16px 15px;
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s ease;
+}
+
+.shared-scan-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* スキャン数バッジ - Mobile First */
+.shared-scan-badge {
+  position: absolute;
+  right: 15px;
+  top: 16px;
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+  border-radius: 20px;
+  padding: 10px 16px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 4px 15px rgba(96, 165, 250, 0.3);
+  min-width: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.shared-scan-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(96, 165, 250, 0.4);
+}
+
+.scan-badge-number {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.scan-badge-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* 人気度による色分け */
+.shared-scan-badge.badge-popular {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.shared-scan-badge.badge-hot {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 4px 20px rgba(245, 87, 108, 0.4);
+}
+
+/* OGP画像下のスキャン数バッジ - Mobile First */
+.shared-scan-badge-bottom {
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+  border-radius: 8px;
+  padding: 6px 12px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 2px 10px rgba(96, 165, 250, 0.3);
+  width: 100px; /* OGP画像と同じ幅 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin-top: 6px;
+}
+
+.shared-scan-badge-bottom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(96, 165, 250, 0.4);
+}
+
+.shared-scan-badge-bottom .scan-badge-number {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.shared-scan-badge-bottom .scan-badge-label {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* 人気度による色分け（画像下バージョン） */
+.shared-scan-badge-bottom.badge-popular {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
+}
+
+.shared-scan-badge-bottom.badge-hot {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 2px 10px rgba(245, 87, 108, 0.4);
+}
+
+/* 1000以上の時は炎の絵文字を追加 */
+.shared-scan-badge.badge-hot {
+  position: relative;
+}
+
+.shared-scan-badge.badge-hot::before {
+  content: '🔥';
+  position: absolute;
+  top: -10px;
+  right: -5px;
+  font-size: 20px;
+}
+
+/* 統計情報コンテナ - Mobile First */
+.stats-container {
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 10px 15px 10px;
+  box-shadow: 0 4px 20px rgba(96, 165, 250, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.stats-container.simple {
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+}
+
+/* 期間選択タブ - Mobile First */
+.stats-period-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-period-tab {
+  flex: 1;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.stats-period-tab:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.stats-period-tab.active {
+  background: rgba(255, 255, 255, 0.95);
+  color: #60a5fa;
+  border-color: white;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+}
+
+/* 統計コンテンツ - Mobile First */
+.stats-content {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stats-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.stats-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ランキング変動表示 */
+.rank-change {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+
+.rank-change.up {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.rank-change.down {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* ソートコンテナ - Mobile First */
+.sort-container {
+  margin: 0 10px 15px 10px;
+}
+
+.sort-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.sort-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sort-button:hover {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.sort-button.active {
+  background: #ff8c00;
+  color: white;
+  border-color: #ff8c00;
+}
+
+.sort-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.shared-scan-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* OGP画像プレビュー - Mobile First */
+.shared-scan-preview {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* 画像とバッジのラッパー */
+.shared-scan-image-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shared-scan-image-container {
+  flex-shrink: 0;
+  width: 100px;
+  height: 52px; /* 1200:630のOGP比率 */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+  position: relative;
+  display: block;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.shared-scan-image-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.shared-scan-image-container.no-image {
+  border: 1px solid #e0e0e0;
+}
+
+.shared-scan-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.shared-scan-image-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ddd;
+  display: none;
+}
+
+.shared-scan-image-container.no-image .shared-scan-image-placeholder {
+  display: block;
+}
+
+.shared-scan-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shared-scan-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shared-scan-url {
+  font-size: 12px;
+  word-break: break-all;
+  color: #999;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* リンクスタイル（履歴ページと統一） */
+.shared-scan-title-link,
+.shared-scan-url-link {
+  text-decoration: none;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.shared-scan-title-link:hover,
+.shared-scan-url-link:hover {
+  opacity: 0.7;
+}
+
+.shared-scan-title-link:hover .shared-scan-title {
+  text-decoration: underline;
+}
+
+.shared-scan-url-link:hover .shared-scan-url {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+/* 時間表示を下部右端に配置 */
+.shared-scan-time {
+  font-size: 11px;
+  color: #999;
+  white-space: nowrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  text-align: right;
+}
+
+.loading,
+.no-shared-scans {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+/* ドロワーオーバーレイ */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* フィルタードロワー - Mobile First */
+.filter-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: white;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.1);
+  z-index: 10000;
+  animation: slideInLeft 0.3s ease;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.drawer-header h3 {
+  font-size: 18px;
+  margin: 0;
+  color: #333;
+}
+
+.drawer-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.drawer-close:hover {
+  background: #f0f0f0;
+}
+
+.filter-options {
+  padding: 20px;
+}
+
+.filter-option {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #f8f8f8;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-option:hover {
+  background: #f0f0f0;
+  border-color: #ff8c00;
+}
+
+.filter-option.active {
+  background: #fff5e6;
+  border-color: #ff8c00;
+}
+
+.filter-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.filter-description {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 
+
+====================================
+TABLET AND DESKTOP MEDIA QUERIES
+====================================
+
+*/
+
+/* タブレット対応（768px以上） */
+@media (min-width: 768px) {
+  .shared-scans-tabs {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .shared-scans-tab {
+    font-size: 12px;
+    padding: 10px 8px;
+    min-width: 100px;
+  }
+  
+  .shared-scan-item {
+    padding: 20px;
+  }
+  
+  /* 右上バッジ用 */
+  .shared-scan-badge {
+    right: 20px;
+    top: 20px;
+    padding: 12px 20px;
+    min-width: 80px;
+  }
+  
+  .scan-badge-number {
+    font-size: 28px;
+  }
+  
+  .scan-badge-label {
+    font-size: 11px;
+  }
+  
+  /* 画像下バッジ用 */
+  .shared-scan-badge-bottom {
+    padding: 8px 16px;
+    width: 120px; /* タブレット/デスクトップでのOGP画像と同じ幅 */
+    margin-top: 8px;
+  }
+  
+  .shared-scan-badge-bottom .scan-badge-number {
+    font-size: 20px;
+  }
+  
+  .shared-scan-badge-bottom .scan-badge-label {
+    font-size: 10px;
+  }
+  
+  /* レイアウト調整 */
+  .shared-scan-preview {
+    gap: 16px;
+  }
+  
+  .shared-scan-image-container {
+    width: 120px;
+    height: 63px;
+  }
+  
+  .shared-scan-title {
+    font-size: 18px;
+  }
+  
+  .shared-scan-url {
+    font-size: 13px;
+  }
+  
+  .shared-scan-time {
+    font-size: 12px;
+  }
+  
+  /* 統計情報の調整 */
+  .stats-container {
+    padding: 20px;
+    margin: 0 15px 20px 15px;
+  }
+  
+  .stats-period-tabs {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .stats-period-tab {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  
+  .stats-content {
+    gap: 30px;
+  }
+  
+  .stats-number {
+    font-size: 36px;
+  }
+  
+  .stats-label {
+    font-size: 14px;
+  }
+  
+  .rank-change {
+    font-size: 16px;
+  }
+  
+  /* ソートボタンの調整 */
+  .sort-container {
+    margin: 0 15px 20px 15px;
+  }
+  
+  .sort-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  
+  .sort-button svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .filter-drawer {
+    width: 320px;
+  }
+  
+  .header h1 {
+    font-size: 1.5rem;
+  }
+}

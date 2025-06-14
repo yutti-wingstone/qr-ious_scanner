@@ -1,0 +1,348 @@
+/* 設定コンテナ - Mobile First */
+.settings-container {
+  padding: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+  height: calc(100vh - 60px); /* ヘッダーの高さを引く */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 80px; /* 下部に余白を追加 */
+}
+
+.settings-container h2 {
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+.settings-section {
+  background: #f8f8f8;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.settings-section h3 {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.settings-description {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.setting-group {
+  margin-bottom: 25px;
+}
+
+.setting-group > label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  min-width: 80px;
+  justify-content: center;
+}
+
+.radio-label:hover {
+  border-color: #ff8c00;
+}
+
+.radio-label input[type="radio"] {
+  margin: 0;
+}
+
+.radio-label input[type="radio"]:checked + span {
+  font-weight: bold;
+}
+
+.age-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.save-btn {
+  flex: 1;
+  background: #ff8c00;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  min-height: 44px; /* Touch target size */
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #ff6347;
+}
+
+.save-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  min-height: 44px; /* Touch target size */
+}
+
+.reset-btn:hover {
+  background: #e0e0e0;
+}
+
+.settings-message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.settings-message.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.settings-message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.about-content {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.about-content p {
+  margin: 5px 0;
+}
+
+.version {
+  font-size: 13px;
+  color: #666;
+}
+
+.copyright {
+  font-size: 12px;
+  color: #999;
+}
+
+.data-management {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.reset-app-btn {
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-bottom: 15px;
+  min-height: 44px; /* Touch target size */
+}
+
+.reset-app-btn:hover {
+  background: #cc0000;
+}
+
+.reset-description {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.dev-only {
+  border: 2px dashed #ff6b00;
+  background: #fff8f0;
+}
+
+.dev-only h3 {
+  color: #ff6b00;
+}
+
+/* 位置情報セクション - Mobile First */
+.location-permission-status {
+  margin: 20px 0;
+}
+
+.permission-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.permission-status.granted {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.permission-status.denied {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.permission-status.prompt {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.permission-status.unsupported {
+  background: #fafafa;
+  color: #757575;
+}
+
+.permission-status.checking {
+  background: #f5f5f5;
+  color: #9e9e9e;
+}
+
+.location-permission-btn {
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(96, 165, 250, 0.3);
+  min-height: 44px; /* Touch target size */
+}
+
+.location-permission-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
+}
+
+.location-permission-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.location-privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #f0f7ff;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.location-privacy-note svg {
+  flex-shrink: 0;
+  color: #60a5fa;
+}
+
+/* 
+
+====================================
+TABLET AND DESKTOP MEDIA QUERIES
+====================================
+
+*/
+
+/* タブレット対応（768px以上） */
+@media (min-width: 768px) {
+  .settings-container {
+    padding: 20px;
+  }
+  
+  .settings-container h2 {
+    font-size: 24px;
+  }
+  
+  .settings-section {
+    padding: 20px;
+  }
+  
+  .settings-section h3 {
+    font-size: 18px;
+  }
+  
+  .settings-description {
+    font-size: 14px;
+  }
+  
+  .radio-label {
+    font-size: 14px;
+    padding: 8px 12px;
+    min-width: auto;
+  }
+  
+  .radio-group {
+    gap: 15px;
+  }
+  
+  .save-btn,
+  .reset-btn,
+  .reset-app-btn {
+    font-size: 16px;
+  }
+  
+  .version {
+    font-size: 14px;
+  }
+  
+  .permission-status {
+    font-size: 0.95rem;
+  }
+  
+  .location-permission-btn {
+    font-size: 0.95rem;
+  }
+  
+  .location-privacy-note {
+    font-size: 0.85rem;
+  }
+}

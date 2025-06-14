@@ -1,0 +1,36 @@
+// QR-ious Scanner設定ファイルの例
+// このファイルをqr-config.jsとしてコピーし、実際の値を設定してください
+
+window.QR_CONFIG = {
+  // Google Safe Browsing設定
+  safeBrowsing: {
+    enabled: false, // Safe Browsingを有効にする場合はtrueに設定
+    apiEndpoint: '/api/check-url' // APIエンドポイント（Cloud Functions経由）
+  },
+
+  // スキャン結果の保存設定
+  scanHistory: {
+    maxItems: 100, // 保存する最大履歴数
+    autoSave: true // 自動保存を有効にするか
+  },
+
+  // 共有機能の設定
+  sharing: {
+    defaultPublic: false, // デフォルトで公開にするか
+    maxShareDuration: 30 * 24 * 60 * 60 * 1000 // 最大共有期間（30日）
+  },
+
+  // UI設定
+  ui: {
+    theme: 'auto', // 'light', 'dark', 'auto'
+    language: 'ja' // デフォルト言語
+  },
+
+  // 機能フラグ
+  features: {
+    attributeCollection: true, // 属性収集機能
+    locationServices: true, // 位置情報サービス
+    offlineMode: true, // オフラインモード
+    analytics: true // アナリティクス
+  }
+};

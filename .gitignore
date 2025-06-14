@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local
+.vscode/
+.idea/
+
+# Firebase設定
+src/services/firebase.js
+
+# Firebase関連の設定ファイル
+firebase.json
+.firebaserc
+firestore.rules
+firestore.indexes.json
+
+# 公開設定ファイル
+public/qr-config.js
+
+# ビルド関連
+dev-dist/
